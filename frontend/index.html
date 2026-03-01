@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Content Detector</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI Content Detector</h1>
+            <p class="subtitle">Detect whether content is AI-generated or human-created</p>
+        </header>
+
+        <main>
+            <!-- Tab Navigation -->
+            <div class="tabs">
+                <button class="tab-button active" onclick="switchTab('text')">
+                    📝 Text Detection
+                </button>
+                <button class="tab-button" onclick="switchTab('code')">
+                    💻 Code Detection
+                </button>
+                <button class="tab-button" onclick="switchTab('image')">
+                    🖼️ Image Detection
+                </button>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+                <!-- Text Detection Tab -->
+                <div id="text-tab" class="tab-panel active">
+                    <div class="input-section">
+                        <label for="text-input">Enter text to analyze:</label>
+                        <textarea 
+                            id="text-input" 
+                            placeholder="Paste your text here... (minimum 10 characters)"
+                            rows="10"
+                        ></textarea>
+                        <div class="char-count">
+                            <span id="text-char-count">0</span> characters
+                        </div>
+                        <button class="analyze-btn" onclick="analyzeText()">
+                            Analyze Text
+                        </button>
+                    </div>
+                    <div id="text-results" class="results-section"></div>
+                </div>
+
+                <!-- Code Detection Tab -->
+                <div id="code-tab" class="tab-panel">
+                    <div class="input-section">
+                        <label for="code-input">Enter code to analyze:</label>
+                        <div class="code-header">
+                            <select id="language-select">
+                                <option value="python">Python</option>
+                                <option value="javascript">JavaScript</option>
+                                <option value="java">Java</option>
+                                <option value="cpp">C++</option>
+                                <option value="csharp">C#</option>
+                                <option value="php">PHP</option>
+                                <option value="ruby">Ruby</option>
+                                <option value="go">Go</option>
+                                <option value="rust">Rust</option>
+                                <option value="typescript">TypeScript</option>
+                                <option value="unknown">Other/Unknown</option>
+                            </select>
+                        </div>
+                        <textarea 
+                            id="code-input" 
+                            placeholder="Paste your code here... (minimum 5 characters)"
+                            rows="10"
+                            class="code-textarea"
+                        ></textarea>
+                        <div class="char-count">
+                            <span id="code-char-count">0</span> characters
+                        </div>
+                        <button class="analyze-btn" onclick="analyzeCode()">
+                            Analyze Code
+                        </button>
+                    </div>
+                    <div id="code-results" class="results-section"></div>
+                </div>
+
+                <!-- Image Detection Tab -->
+                <div id="image-tab" class="tab-panel">
+                    <div class="input-section">
+                        <label>Upload an image to analyze:</label>
+                        <div 
+                            id="drop-zone" 
+                            class="drop-zone"
+                            ondrop="handleDrop(event)"
+                            ondragover="handleDragOver(event)"
+                            ondragleave="handleDragLeave(event)"
+                        >
+                            <div class="drop-zone-content">
+                                <span class="upload-icon">📁</span>
+                                <p>Drag & drop an image here</p>
+                                <p class="or-text">or</p>
+                                <label for="image-input" class="file-label">
+                                    Choose File
+                                </label>
+                                <input 
+                                    type="file" 
+                                    id="image-input" 
+                                    accept="image/*"
+                                    onchange="handleFileSelect(event)"
+                                    style="display: none;"
+                                >
+                                <p class="file-info">Supported: JPG, PNG, GIF, WEBP (Max 5MB)</p>
+                            </div>
+                        </div>
+                        <div id="image-preview" class="image-preview"></div>
+                        <button id="analyze-image-btn" class="analyze-btn" onclick="analyzeImage()" style="display: none;">
+                            Analyze Image
+                        </button>
+                    </div>
+                    <div id="image-results" class="results-section"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by Google Gemini AI | Built with ❤️</p>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
